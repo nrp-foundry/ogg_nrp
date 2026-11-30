@@ -172,6 +172,7 @@ impl Page<'_> {
     ///
     /// Returns any I/O error reported by `writer`.
     #[cfg(feature = "std")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
     pub fn write_to<W: std::io::Write>(&self, writer: &mut W) -> std::io::Result<()> {
         writer.write_all(self.header)?;
         writer.write_all(self.body)
@@ -1088,6 +1089,7 @@ impl SyncState {
     /// `chunk_size` exceeds the maximum sync buffer capacity, or `InvalidData` if
     /// `reader` reports more bytes than `chunk_size`.
     #[cfg(feature = "std")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
     pub fn read_from<R: std::io::Read>(
         &mut self,
         reader: &mut R,
@@ -1286,6 +1288,32 @@ impl SyncState {
         self.headerbytes = 0;
         self.bodybytes = 0;
         0
+    }
+
+    /// Returns the number of unread bytes currently buffered in this [`SyncState`].
+    #[must_use]
+    pub fn buffered_bytes(&self) -> usize {
+        self.fill - self.returned
+    }
+
+    #[cfg(feature = "std")]
+    pub(crate) fn skip_eof_candidate(&mut self) -> usize {
+        let page = self.returned;
+        if self.fill <= page {
+            return 0;
+        }
+        self.headerbytes = 0;
+        self.bodybytes = 0;
+        self.unsynced = true;
+        let next = match self.data[page + 1..self.fill]
+            .iter()
+            .position(|&byte| byte == b'O')
+        {
+            Some(found) => page + 1 + found,
+            None => self.fill,
+        };
+        self.returned = next;
+        next - page
     }
 }
 

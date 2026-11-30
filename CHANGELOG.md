@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0
+
+- **Multiplexing and seeking.** Added `OggMuxer` and `OggDemuxer` for interleaved
+  multi-stream files (both `#![no_std]` + `alloc`), and the `seek` module (`OggSeeker`,
+  `scan_next_page`, `find_end_granule`, `bisect_to_granule`) for page scanning and
+  binary-search seeking by granule position. Added the `mux_and_seek` example.
+
+- **`#![no_std]` targets checked in CI, and fuzzing.** CI now builds with default features
+  off for `thumbv7em-none-eabihf` and `wasm32-unknown-unknown`. Added `cargo fuzz` targets
+  (`fuzz/`) and a `fuzz_smoke` test, and docs.rs now builds with every feature.
+
+- The repository moved to <https://github.com/nrp-foundry/ogg_nrp>.
+
 ## 0.2.0
 
 - **Multi-stream demuxing, EOF framing and `std::io` helpers.** Added `OggDemuxer` for
