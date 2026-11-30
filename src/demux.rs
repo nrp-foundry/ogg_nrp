@@ -83,6 +83,7 @@ impl OggDemuxer {
     /// Returns any I/O error reported by `reader`, or an error if `chunk_size`
     /// exceeds the maximum sync buffer capacity.
     #[cfg(feature = "std")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "std")))]
     pub fn read_from<R: std::io::Read>(
         &mut self,
         reader: &mut R,

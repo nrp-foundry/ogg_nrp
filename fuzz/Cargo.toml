@@ -1,0 +1,28 @@
+[package]
+name = "ogg_nrp-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+ogg_nrp = { path = ".." }
+
+[workspace]
+
+[[bin]]
+name = "demux_and_seek"
+path = "fuzz_targets/demux_and_seek.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "mux_roundtrip"
+path = "fuzz_targets/mux_roundtrip.rs"
+test = false
+doc = false
+bench = false
